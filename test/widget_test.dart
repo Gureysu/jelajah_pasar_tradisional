@@ -1,5 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:jelajah_pasar_tradisional/data/pasar_data.dart';
 import 'package:jelajah_pasar_tradisional/providers/auth_provider.dart';
+import 'package:jelajah_pasar_tradisional/providers/favorite_provider.dart';
+import 'package:jelajah_pasar_tradisional/providers/kunjungan_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -42,5 +45,33 @@ void main() {
       isTrue,
     );
     expect(auth.fullName, 'Pengguna Baru');
+  });
+
+  test('semua pasar memiliki empat foto galeri', () {
+    expect(daftarPasar, isNotEmpty);
+    for (final pasar in daftarPasar) {
+      expect(pasar.galleryUrls, hasLength(4), reason: pasar.nama);
+    }
+  });
+
+  test('favorit dan catatan tersimpan terpisah untuk setiap akun', () async {
+    final favorites = FavoriteProvider();
+    await favorites.loadFavorites('akun-satu');
+    await favorites.toggleFavorite('akun-satu', 'pasar-beringharjo');
+    await favorites.loadFavorites('akun-dua');
+    expect(favorites.favoriteIds, isEmpty);
+    await favorites.loadFavorites('akun-satu');
+    expect(favorites.favoriteIds, contains('pasar-beringharjo'));
+
+    final visits = KunjunganProvider();
+    await visits.addNote(
+      'akun-satu',
+      'pasar-beringharjo',
+      'Catatan akun satu',
+    );
+    await visits.loadNotes('akun-dua', 'pasar-beringharjo');
+    expect(visits.notesFor('pasar-beringharjo'), isEmpty);
+    await visits.loadNotes('akun-satu', 'pasar-beringharjo');
+    expect(visits.notesFor('pasar-beringharjo'), ['Catatan akun satu']);
   });
 }

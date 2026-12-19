@@ -1,9 +1,14 @@
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'providers/auth_provider.dart';
 import 'providers/favorite_provider.dart';
+import 'providers/kunjungan_provider.dart';
 import 'providers/pasar_provider.dart';
+import 'screens/favorite_screen.dart';
+import 'screens/home_screen.dart';
+import 'screens/profile_screen.dart';
 import 'screens/sign_in_screen.dart';
 import 'screens/sign_up_screen.dart';
 
@@ -12,14 +17,19 @@ Future<void> main() async {
   final authProvider = AuthProvider();
   final pasarProvider = PasarProvider();
   final favoriteProvider = FavoriteProvider();
+  final kunjunganProvider = KunjunganProvider();
 
   await authProvider.loadSession();
+  if (authProvider.isSignedIn) {
+    await favoriteProvider.loadFavorites(authProvider.username);
+  }
 
   runApp(
     JelajahPasarApp(
       authProvider: authProvider,
       pasarProvider: pasarProvider,
       favoriteProvider: favoriteProvider,
+      kunjunganProvider: kunjunganProvider,
     ),
   );
 }
@@ -30,11 +40,13 @@ class JelajahPasarApp extends StatelessWidget {
     required this.authProvider,
     required this.pasarProvider,
     required this.favoriteProvider,
+    required this.kunjunganProvider,
   });
 
   final AuthProvider authProvider;
   final PasarProvider pasarProvider;
   final FavoriteProvider favoriteProvider;
+  final KunjunganProvider kunjunganProvider;
 
   @override
   Widget build(BuildContext context) {
@@ -43,6 +55,7 @@ class JelajahPasarApp extends StatelessWidget {
         ChangeNotifierProvider.value(value: authProvider),
         ChangeNotifierProvider.value(value: pasarProvider),
         ChangeNotifierProvider.value(value: favoriteProvider),
+        ChangeNotifierProvider.value(value: kunjunganProvider),
       ],
       child: MaterialApp(
         title: 'Jelajah Pasar Tradisional',
@@ -59,58 +72,12 @@ class JelajahPasarApp extends StatelessWidget {
         ),
         initialRoute: '/',
         routes: {
-          '/': (_) => const AuthLandingScreen(),
+          '/': (_) => const HomeScreen(),
+          '/favorites': (_) => const FavoriteScreen(),
+          '/profile': (_) => const ProfileScreen(),
           '/signin': (_) => const SignInScreen(),
           '/signup': (_) => const SignUpScreen(),
         },
-      ),
-    );
-  }
-}
-
-class AuthLandingScreen extends StatelessWidget {
-  const AuthLandingScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final auth = context.watch<AuthProvider>();
-    if (!auth.isSignedIn) return const SignInScreen();
-    return const SignedInScreen();
-  }
-}
-
-class SignedInScreen extends StatelessWidget {
-  const SignedInScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final auth = context.watch<AuthProvider>();
-    return Scaffold(
-      appBar: AppBar(title: const Text('Jelajah Pasar Tradisional')),
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(Icons.verified_user_outlined, size: 56),
-              const SizedBox(height: 16),
-              Text(
-                'Berhasil masuk, ${auth.fullName}',
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.headlineSmall,
-              ),
-              const SizedBox(height: 8),
-              Text(auth.email),
-              const SizedBox(height: 24),
-              OutlinedButton.icon(
-                onPressed: auth.signOut,
-                icon: const Icon(Icons.logout),
-                label: const Text('Keluar'),
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }

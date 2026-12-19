@@ -1,7 +1,9 @@
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../providers/auth_provider.dart';
+import '../providers/favorite_provider.dart';
 
 class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key});
@@ -32,6 +34,8 @@ class _SignInScreenState extends State<SignInScreen> {
     );
     if (!mounted) return;
     if (ok) {
+      await context.read<FavoriteProvider>().loadFavorites(auth.username);
+      if (!mounted) return;
       Navigator.pushNamedAndRemoveUntil(context, '/', (_) => false);
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
