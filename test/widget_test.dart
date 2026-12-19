@@ -3,6 +3,7 @@ import 'package:jelajah_pasar_tradisional/data/pasar_data.dart';
 import 'package:jelajah_pasar_tradisional/providers/auth_provider.dart';
 import 'package:jelajah_pasar_tradisional/providers/favorite_provider.dart';
 import 'package:jelajah_pasar_tradisional/providers/kunjungan_provider.dart';
+import 'package:jelajah_pasar_tradisional/providers/pasar_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -52,6 +53,22 @@ void main() {
     for (final pasar in daftarPasar) {
       expect(pasar.galleryUrls, hasLength(4), reason: pasar.nama);
     }
+  });
+
+  test('filter pasar menggabungkan wilayah, kategori, dan pencarian', () {
+    final provider = PasarProvider();
+
+    expect(provider.filterPasar(wilayah: 'Jawa'), hasLength(2));
+    expect(
+      provider.filterPasar(kategori: {'Hasil Laut'}),
+      isEmpty,
+    );
+
+    provider.resetFilter();
+    expect(
+      provider.filterPasar(query: 'badung').single.nama,
+      'Pasar Badung',
+    );
   });
 
   test('favorit dan catatan tersimpan terpisah untuk setiap akun', () async {

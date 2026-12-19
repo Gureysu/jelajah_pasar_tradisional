@@ -6,6 +6,7 @@ import '../models/pasar.dart';
 import '../providers/auth_provider.dart';
 import '../providers/favorite_provider.dart';
 import '../providers/kunjungan_provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class DetailScreen extends StatefulWidget {
   const DetailScreen({super.key, required this.pasar});
@@ -143,6 +144,36 @@ class _DetailScreenState extends State<DetailScreen> {
     );
   }
 
+  Future<void> _openMaps() async {
+    final location = Uri.https(
+      'www.google.com',
+      '/maps/search/',
+      {'api': '1', 'query': '${widget.pasar.nama} ${widget.pasar.lokasi}'},
+    );
+    final opened = await launchUrl(
+      location,
+      mode: LaunchMode.externalApplication,
+    );
+    if (!opened && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Google Maps tidak dapat dibuka.')),
+      );
+    }
+  }
+
+  Widget _sectionTitle(BuildContext context, String title) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Text(
+        title,
+        style: Theme.of(context)
+            .textTheme
+            .titleLarge
+            ?.copyWith(fontWeight: FontWeight.w700),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final auth = context.watch<AuthProvider>();
@@ -152,154 +183,232 @@ class _DetailScreenState extends State<DetailScreen> {
     final isFavorite = favoriteProvider.isFavorite(widget.pasar.id);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.pasar.nama),
-        actions: [
-          IconButton(
-            tooltip: isFavorite ? 'Hapus favorit' : 'Tambah favorit',
-            onPressed: () {
-              if (!auth.isSignedIn) {
-                _showFavoriteLoginPrompt();
-                return;
-              }
-              favoriteProvider.toggleFavorite(
-                auth.username,
-                widget.pasar.id,
-              );
-            },
-            icon: Icon(
-              isFavorite ? Icons.favorite : Icons.favorite_border,
-              color: isFavorite ? Colors.red : null,
-            ),
-          ),
-        ],
-      ),
       body: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 760),
-          child: ListView(
-            padding: const EdgeInsets.all(16),
-            children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(16),
-                child: AspectRatio(
-                  aspectRatio: 16 / 9,
-                  child: Image.network(
-                    widget.pasar.imageUrl,
-                    fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => const ColoredBox(
-                      color: Color(0xFFE5E7EB),
-                      child: Center(
-                        child: Icon(Icons.storefront_outlined, size: 56),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 16),
-              Text(
-                widget.pasar.nama,
-                style: Theme.of(context)
-                    .textTheme
-                    .headlineSmall
-                    ?.copyWith(fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                widget.pasar.lokasi,
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-              const SizedBox(height: 24),
-              Text('Galeri Foto', style: Theme.of(context).textTheme.titleLarge),
-              const SizedBox(height: 10),
-              SizedBox(
-                height: 120,
-                child: ListView.builder(
-                  scrollDirection: Axis.horizontal,
-                  itemCount: widget.pasar.galleryUrls.length,
-                  itemBuilder: (context, index) {
-                    final imageUrl = widget.pasar.galleryUrls[index];
-                    return Padding(
-                      padding: const EdgeInsets.only(right: 10),
-                      child: GestureDetector(
-                        onTap: () => _showGalleryImage(imageUrl),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(12),
-                          child: SizedBox(
-                            width: 160,
-                            height: 120,
-                            child: Image.network(
-                              imageUrl,
-                              fit: BoxFit.cover,
-                              errorBuilder: (_, __, ___) => const ColoredBox(
-                                color: Color(0xFFE5E7EB),
-                                child: Center(
-                                  child: Icon(Icons.broken_image_outlined),
-                                ),
-                              ),
-                            ),
+          constraints: const BoxConstraints(maxWidth: 960),
+          child: CustomScrollView(
+            slivers: [
+              SliverAppBar(
+                pinned: true,
+                expandedHeight: 280,
+                title: Text(widget.pasar.nama),
+                flexibleSpace: FlexibleSpaceBar(
+                  background: GestureDetector(
+                    onTap: () => _showGalleryImage(widget.pasar.imageUrl),
+                    child: Hero(
+                      tag: 'pasar_${widget.pasar.id}',
+                      child: Image.network(
+                        widget.pasar.imageUrl,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) => ColoredBox(
+                          color: Theme.of(context)
+                              .colorScheme
+                              .surfaceContainerHighest,
+                          child: const Center(
+                            child: Icon(Icons.storefront, size: 56),
                           ),
                         ),
                       ),
-                    );
-                  },
-                ),
-              ),
-              const SizedBox(height: 24),
-              Text('Deskripsi', style: Theme.of(context).textTheme.titleLarge),
-              const SizedBox(height: 8),
-              Text(widget.pasar.deskripsi),
-              const SizedBox(height: 20),
-              Text('Sejarah', style: Theme.of(context).textTheme.titleLarge),
-              const SizedBox(height: 8),
-              Text(widget.pasar.sejarah),
-              const SizedBox(height: 24),
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      'Catatan Kunjungan',
-                      style: Theme.of(context).textTheme.titleLarge,
                     ),
                   ),
-                  FilledButton.tonalIcon(
-                    onPressed: () => _editNote(),
-                    icon: const Icon(Icons.add),
-                    label: const Text('Tulis Catatan'),
-                  ),
-                ],
+                ),
               ),
-              const SizedBox(height: 8),
-              if (!auth.isSignedIn)
-                const Text('Masuk untuk membuat dan mengelola catatan.')
-              else if (notes.isEmpty)
-                const Text('Belum ada catatan kunjungan.')
-              else
-                ...List.generate(notes.length, (index) {
-                  return Card(
-                    child: ListTile(
-                      title: Text(notes[index]),
-                      trailing: Wrap(
-                        spacing: 0,
+              SliverPadding(
+                padding: const EdgeInsets.all(16),
+                sliver: SliverList(
+                  delegate: SliverChildListDelegate(
+                    [
+                      Text(
+                        widget.pasar.nama,
+                        style: Theme.of(context)
+                            .textTheme
+                            .headlineSmall
+                            ?.copyWith(fontWeight: FontWeight.bold),
+                      ),
+                      const SizedBox(height: 6),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          IconButton(
-                            tooltip: 'Edit catatan',
-                            onPressed: () => _editNote(
-                              index: index,
-                              initialValue: notes[index],
+                          const Icon(Icons.location_on_outlined, size: 20),
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: Text(
+                              widget.pasar.lokasi,
+                              style: Theme.of(context).textTheme.titleMedium,
                             ),
-                            icon: const Icon(Icons.edit_outlined),
-                          ),
-                          IconButton(
-                            tooltip: 'Hapus catatan',
-                            onPressed: () => _deleteNote(index),
-                            icon: const Icon(Icons.delete_outline),
                           ),
                         ],
                       ),
-                    ),
-                  );
-                }),
+                      const SizedBox(height: 8),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Icon(Icons.schedule_outlined, size: 20),
+                          const SizedBox(width: 6),
+                          Expanded(child: Text(widget.pasar.jamOperasional)),
+                        ],
+                      ),
+                      const SizedBox(height: 16),
+                      LayoutBuilder(
+                        builder: (context, constraints) {
+                          final buttonWidth = constraints.maxWidth < 400
+                              ? constraints.maxWidth
+                              : (constraints.maxWidth - 12) / 2;
+                          return Wrap(
+                            spacing: 12,
+                            runSpacing: 10,
+                            children: [
+                              SizedBox(
+                                width: buttonWidth,
+                                child: OutlinedButton.icon(
+                                  onPressed: _openMaps,
+                                  icon: const Icon(Icons.map_outlined),
+                                  label: const Text('Buka Google Maps'),
+                                ),
+                              ),
+                              SizedBox(
+                                width: buttonWidth,
+                                child: FilledButton.tonalIcon(
+                                  onPressed: () {
+                                    if (!auth.isSignedIn) {
+                                      _showFavoriteLoginPrompt();
+                                      return;
+                                    }
+                                    favoriteProvider.toggleFavorite(
+                                      auth.username,
+                                      widget.pasar.id,
+                                    );
+                                  },
+                                  icon: Icon(
+                                    isFavorite
+                                        ? Icons.favorite
+                                        : Icons.favorite_border,
+                                    color: isFavorite
+                                        ? Theme.of(context).colorScheme.error
+                                        : null,
+                                  ),
+                                  label: Text(
+                                    isFavorite
+                                        ? 'Hapus Favorit'
+                                        : 'Tambah Favorit',
+                                  ),
+                                ),
+                              ),
+                            ],
+                          );
+                        },
+                      ),
+                      const SizedBox(height: 20),
+                      _sectionTitle(context, 'Komoditas Khas'),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 4,
+                        children: widget.pasar.komoditas
+                            .map((item) => Chip(label: Text(item)))
+                            .toList(),
+                      ),
+                      const SizedBox(height: 16),
+                      _sectionTitle(context, 'Tentang Pasar'),
+                      Text(widget.pasar.deskripsi),
+                      const SizedBox(height: 20),
+                      _sectionTitle(context, 'Sejarah'),
+                      Text(widget.pasar.sejarah),
+                      const SizedBox(height: 20),
+                      _sectionTitle(context, 'Aktivitas Perdagangan'),
+                      Text(widget.pasar.aktivitas),
+                      const SizedBox(height: 20),
+                      _sectionTitle(context, 'Keunikan Pasar'),
+                      Text(widget.pasar.keunikan),
+                      const SizedBox(height: 24),
+                      _sectionTitle(context, 'Galeri Foto'),
+                      const SizedBox(height: 4),
+                      SizedBox(
+                        height: 120,
+                        child: ListView.builder(
+                          scrollDirection: Axis.horizontal,
+                          itemCount: widget.pasar.galleryUrls.length,
+                          itemBuilder: (context, index) {
+                            final imageUrl = widget.pasar.galleryUrls[index];
+                            return Padding(
+                              padding: const EdgeInsets.only(right: 10),
+                              child: GestureDetector(
+                                onTap: () => _showGalleryImage(imageUrl),
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(12),
+                                  child: SizedBox(
+                                    width: 160,
+                                    height: 120,
+                                    child: Image.network(
+                                      imageUrl,
+                                      fit: BoxFit.cover,
+                                      errorBuilder: (_, __, ___) =>
+                                          const ColoredBox(
+                                        color: Color(0xFFE5E7EB),
+                                        child: Center(
+                                          child: Icon(
+                                            Icons.broken_image_outlined,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                      const SizedBox(height: 28),
+                      Wrap(
+                        alignment: WrapAlignment.spaceBetween,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: 12,
+                        runSpacing: 8,
+                        children: [
+                          _sectionTitle(context, 'Catatan Kunjungan'),
+                          FilledButton.tonalIcon(
+                            onPressed: () => _editNote(),
+                            icon: const Icon(Icons.add),
+                            label: const Text('Tulis Catatan'),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      if (!auth.isSignedIn)
+                        const Text('Masuk untuk membuat dan mengelola catatan.')
+                      else if (notes.isEmpty)
+                        const Text('Belum ada catatan kunjungan.')
+                      else
+                        ...List.generate(notes.length, (index) {
+                          return Card(
+                            child: ListTile(
+                              title: Text(notes[index]),
+                              trailing: Wrap(
+                                spacing: 0,
+                                children: [
+                                  IconButton(
+                                    tooltip: 'Edit catatan',
+                                    onPressed: () => _editNote(
+                                      index: index,
+                                      initialValue: notes[index],
+                                    ),
+                                    icon: const Icon(Icons.edit_outlined),
+                                  ),
+                                  IconButton(
+                                    tooltip: 'Hapus catatan',
+                                    onPressed: () => _deleteNote(index),
+                                    icon: const Icon(Icons.delete_outline),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        }),
+                      const SizedBox(height: 24),
+                    ],
+                  ),
+                ),
+              ),
             ],
           ),
         ),

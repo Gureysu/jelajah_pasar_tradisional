@@ -13,6 +13,17 @@ class KunjunganProvider extends ChangeNotifier {
     return List.unmodifiable(_notes);
   }
 
+  Future<int> countNotes(String username) async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_storageKey(username));
+    if (raw == null) return 0;
+    final allNotes = jsonDecode(raw) as Map<String, dynamic>;
+    return allNotes.values.fold<int>(
+      0,
+      (total, notes) => total + (notes as List<dynamic>).length,
+    );
+  }
+
   Future<void> loadNotes(String username, String pasarId) async {
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getString(_storageKey(username));
@@ -20,9 +31,8 @@ class KunjunganProvider extends ChangeNotifier {
         ? <String, dynamic>{}
         : jsonDecode(raw) as Map<String, dynamic>;
     final pasarNotes = allNotes[pasarId];
-    _notes = pasarNotes == null
-        ? []
-        : (pasarNotes as List<dynamic>).cast<String>();
+    _notes =
+        pasarNotes == null ? [] : (pasarNotes as List<dynamic>).cast<String>();
     _loadedUsername = username;
     _loadedPasarId = pasarId;
     notifyListeners();

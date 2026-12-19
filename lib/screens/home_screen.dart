@@ -2,9 +2,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../data/pasar_data.dart';
 import '../models/pasar.dart';
 import '../providers/auth_provider.dart';
+import '../providers/pasar_provider.dart';
 import '../widgets/pasar_card.dart';
 import 'detail_screen.dart';
 
@@ -37,11 +37,8 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final auth = context.watch<AuthProvider>();
-    final filteredPasar = daftarPasar.where((pasar) {
-      final query = _query.toLowerCase();
-      return pasar.nama.toLowerCase().contains(query) ||
-          pasar.lokasi.toLowerCase().contains(query);
-    }).toList();
+    final pasarProvider = context.watch<PasarProvider>();
+    final filteredPasar = pasarProvider.filterPasar(query: _query);
 
     return Scaffold(
       appBar: AppBar(
@@ -64,7 +61,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 760),
+          constraints: const BoxConstraints(maxWidth: 1080),
           child: Column(
             children: [
               Padding(
@@ -74,7 +71,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   children: [
                     Text(
                       'Temukan pasar tradisional di Indonesia',
-                      style: Theme.of(context).textTheme.headlineSmall
+                      style: Theme.of(context)
+                          .textTheme
+                          .headlineSmall
                           ?.copyWith(fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 12),
@@ -86,23 +85,100 @@ class _HomeScreenState extends State<HomeScreen> {
                         prefixIcon: Icon(Icons.search),
                       ),
                     ),
+                    const SizedBox(height: 12),
+                    Text(
+                      'Wilayah',
+                      style: Theme.of(context).textTheme.titleSmall,
+                    ),
+                    const SizedBox(height: 6),
+                    SizedBox(
+                      height: 40,
+                      child: ListView(
+                        scrollDirection: Axis.horizontal,
+                        children: daftarPulau.map((wilayah) {
+                          return Padding(
+                            padding: const EdgeInsets.only(right: 8),
+                            child: ChoiceChip(
+                              label: Text(wilayah),
+                              selected:
+                                  pasarProvider.wilayahTerpilih == wilayah,
+                              onSelected: (_) =>
+                                  pasarProvider.selectWilayah(wilayah),
+                            ),
+                          );
+                        }).toList(),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      'Kategori',
+                      style: Theme.of(context).textTheme.titleSmall,
+                    ),
+                    const SizedBox(height: 6),
+                    SizedBox(
+                      height: 40,
+                      child: ListView(
+                        scrollDirection: Axis.horizontal,
+                        children: daftarKategori.map((kategori) {
+                          return Padding(
+                            padding: const EdgeInsets.only(right: 8),
+                            child: FilterChip(
+                              label: Text(kategori),
+                              selected: pasarProvider.kategoriTerpilih
+                                  .contains(kategori),
+                              onSelected: (selected) => pasarProvider
+                                  .toggleKategori(kategori, selected),
+                            ),
+                          );
+                        }).toList(),
+                      ),
+                    ),
                   ],
                 ),
               ),
               Expanded(
                 child: filteredPasar.isEmpty
-                    ? const Center(child: Text('Pasar tidak ditemukan.'))
-                    : ListView.builder(
+                    ? Center(
+                        child: Padding(
+                          padding: const EdgeInsets.all(24),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const Icon(Icons.search_off, size: 48),
+                              const SizedBox(height: 12),
+                              const Text(
+                                'Pasar tidak ditemukan. Coba ubah atau reset filter.',
+                                textAlign: TextAlign.center,
+                              ),
+                              const SizedBox(height: 12),
+                              OutlinedButton.icon(
+                                onPressed: () {
+                                  pasarProvider.resetFilter();
+                                  _searchController.clear();
+                                  setState(() => _query = '');
+                                },
+                                icon: const Icon(Icons.filter_alt_off),
+                                label: const Text('Reset Filter'),
+                              ),
+                            ],
+                          ),
+                        ),
+                      )
+                    : GridView.builder(
                         padding: const EdgeInsets.fromLTRB(16, 8, 16, 20),
+                        gridDelegate:
+                            const SliverGridDelegateWithMaxCrossAxisExtent(
+                          maxCrossAxisExtent: 340,
+                          mainAxisSpacing: 12,
+                          crossAxisSpacing: 12,
+                          childAspectRatio: 0.82,
+                        ),
                         itemCount: filteredPasar.length,
                         itemBuilder: (context, index) {
                           final pasar = filteredPasar[index];
-                          return Padding(
-                            padding: const EdgeInsets.only(bottom: 8),
-                            child: PasarCard(
-                              pasar: pasar,
-                              onTap: () => _openDetail(pasar),
-                            ),
+                          return PasarCard(
+                            pasar: pasar,
+                            onTap: () => _openDetail(pasar),
                           );
                         },
                       ),

@@ -35,32 +35,77 @@ class PasarCard extends StatelessWidget {
     final authProvider = context.watch<AuthProvider>();
     final favoriteProvider = context.watch<FavoriteProvider>();
     final isFavorite = favoriteProvider.isFavorite(pasar.id);
+    final colorScheme = Theme.of(context).colorScheme;
 
     return Card(
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Row(
-            children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(10),
-                child: SizedBox(
-                  width: 88,
-                  height: 88,
-                  child: Image.network(
-                    pasar.imageUrl,
-                    fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => const ColoredBox(
-                      color: Color(0xFFE5E7EB),
-                      child: Icon(Icons.storefront_outlined, size: 36),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            AspectRatio(
+              aspectRatio: 16 / 10,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Hero(
+                    tag: 'pasar_${pasar.id}',
+                    child: Image.network(
+                      pasar.imageUrl,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => ColoredBox(
+                        color: colorScheme.surfaceContainerHighest,
+                        child: const Center(
+                          child: Icon(Icons.storefront, size: 44),
+                        ),
+                      ),
                     ),
                   ),
-                ),
+                  Positioned(
+                    top: 8,
+                    right: 8,
+                    child: Material(
+                      color: colorScheme.surface.withValues(alpha: 0.94),
+                      shape: const CircleBorder(),
+                      child: IconButton(
+                        tooltip:
+                            isFavorite ? 'Hapus favorit' : 'Tambah favorit',
+                        onPressed: () {
+                          if (!authProvider.isSignedIn) {
+                            _showLoginPrompt(context);
+                            return;
+                          }
+                          favoriteProvider.toggleFavorite(
+                            authProvider.username,
+                            pasar.id,
+                          );
+                        },
+                        icon: AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 220),
+                          transitionBuilder: (child, animation) =>
+                              ScaleTransition(
+                            scale: animation,
+                            child: FadeTransition(
+                              opacity: animation,
+                              child: child,
+                            ),
+                          ),
+                          child: Icon(
+                            isFavorite ? Icons.favorite : Icons.favorite_border,
+                            key: ValueKey<bool>(isFavorite),
+                            color: isFavorite ? colorScheme.error : null,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(width: 12),
-              Expanded(
+            ),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.all(12),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -79,35 +124,30 @@ class PasarCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
-                    const SizedBox(height: 8),
-                    Text(
-                      pasar.deskripsi,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.bodySmall,
+                    const Spacer(),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 5,
+                      ),
+                      decoration: BoxDecoration(
+                        color: colorScheme.secondaryContainer,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Text(
+                        pasar.kategori,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                              color: colorScheme.onSecondaryContainer,
+                            ),
+                      ),
                     ),
                   ],
                 ),
               ),
-              IconButton(
-                tooltip: isFavorite ? 'Hapus favorit' : 'Tambah favorit',
-                onPressed: () {
-                  if (!authProvider.isSignedIn) {
-                    _showLoginPrompt(context);
-                    return;
-                  }
-                  favoriteProvider.toggleFavorite(
-                    authProvider.username,
-                    pasar.id,
-                  );
-                },
-                icon: Icon(
-                  isFavorite ? Icons.favorite : Icons.favorite_border,
-                  color: isFavorite ? Colors.red : null,
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
