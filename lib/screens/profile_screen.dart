@@ -8,6 +8,7 @@ import 'package:provider/provider.dart';
 import '../providers/auth_provider.dart';
 import '../providers/favorite_provider.dart';
 import '../providers/kunjungan_provider.dart';
+import '../providers/pasar_provider.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -24,7 +25,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final auth = context.read<AuthProvider>();
     await auth.signOut();
     if (!mounted) return;
-    context.read<FavoriteProvider>().clear();
     context.read<KunjunganProvider>().clear();
     Navigator.pushNamedAndRemoveUntil(context, '/', (_) => false);
   }
@@ -36,9 +36,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
       if (picked == null) return;
       final bytes = await picked.readAsBytes();
       if (!mounted) return;
-      await context
-          .read<AuthProvider>()
-          .updateProfilePhoto(base64Encode(bytes));
+      await context.read<AuthProvider>().updateProfilePhoto(
+            base64Encode(bytes),
+          );
     } finally {
       if (mounted) setState(() => _isPickingPhoto = false);
     }
@@ -243,20 +243,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                     const SizedBox(width: 12),
                     Expanded(
-                      child: FutureBuilder<int>(
-                        future: context
-                            .read<KunjunganProvider>()
-                            .countNotes(auth.username),
-                        builder: (context, snapshot) {
-                          return _ProfileCount(
-                            icon: Icons.sticky_note_2_outlined,
-                            label: 'Catatan',
-                            count: snapshot.data,
-                            isLoading: snapshot.connectionState ==
-                                ConnectionState.waiting,
-                            hasError: snapshot.hasError,
-                          );
-                        },
+                      child: _ProfileCount(
+                        icon: Icons.sticky_note_2_outlined,
+                        label: 'Catatan',
+                        count:
+                            context.watch<PasarProvider>().catatanList.length,
                       ),
                     ),
                   ],
@@ -286,24 +277,15 @@ class _ProfileCount extends StatelessWidget {
   const _ProfileCount({
     required this.icon,
     required this.label,
-    this.count,
-    this.isLoading = false,
-    this.hasError = false,
+    required this.count,
   });
 
   final IconData icon;
   final String label;
-  final int? count;
-  final bool isLoading;
-  final bool hasError;
+  final int count;
 
   @override
   Widget build(BuildContext context) {
-    final value = hasError
-        ? '!'
-        : isLoading
-            ? '…'
-            : '${count ?? 0}';
     return Card(
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 8),
@@ -312,7 +294,7 @@ class _ProfileCount extends StatelessWidget {
             Icon(icon, color: Theme.of(context).colorScheme.primary),
             const SizedBox(height: 8),
             Text(
-              value,
+              '$count',
               style: Theme.of(context)
                   .textTheme
                   .titleLarge

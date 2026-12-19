@@ -1,4 +1,6 @@
 // ignore: deprecated_member_use
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -16,7 +18,16 @@ class FavoriteScreen extends StatelessWidget {
     final favorites = context.watch<FavoriteProvider>();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Pasar Favorit')),
+      appBar: AppBar(
+        title: const Text('Pasar Favorit'),
+        actions: [
+          IconButton(
+            tooltip: 'Cari pasar',
+            onPressed: () => Navigator.pushNamed(context, '/search'),
+            icon: const Icon(Icons.search),
+          ),
+        ],
+      ),
       body: !auth.isSignedIn
           ? Center(
               child: Padding(
@@ -59,12 +70,28 @@ class _FavoriteList extends StatelessWidget {
     final filteredPasar =
         daftarPasar.where((pasar) => favoriteIds.contains(pasar.id)).toList();
     if (filteredPasar.isEmpty) {
-      return const Center(
+      return Center(
         child: Padding(
-          padding: EdgeInsets.all(24),
-          child: Text(
-            'Belum ada pasar favorit. Tambahkan pasar melalui tombol hati.',
-            textAlign: TextAlign.center,
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                Icons.favorite_border,
+                size: 64,
+                color: Theme.of(context).colorScheme.primary,
+              ),
+              const SizedBox(height: 16),
+              Text(
+                'Belum ada pasar favorit',
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              const SizedBox(height: 8),
+              const Text(
+                'Tekan ikon hati pada pasar untuk menyimpannya di sini.',
+                textAlign: TextAlign.center,
+              ),
+            ],
           ),
         ),
       );
@@ -88,19 +115,54 @@ class _FavoriteList extends StatelessWidget {
                     borderRadius: BorderRadius.circular(8),
                     child: Image.network(
                       pasar.imageUrl,
-                      width: 64,
-                      height: 64,
+                      width: 72,
+                      height: 72,
                       fit: BoxFit.cover,
                       errorBuilder: (_, __, ___) => const SizedBox(
-                        width: 64,
-                        height: 64,
+                        width: 72,
+                        height: 72,
                         child: Icon(Icons.storefront_outlined),
                       ),
                     ),
                   ),
                   title: Text(pasar.nama),
-                  subtitle: Text(pasar.lokasi),
-                  trailing: const Icon(Icons.chevron_right),
+                  subtitle: Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Text(
+                      '${pasar.lokasi}\n${pasar.jamOperasional}',
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  isThreeLine: true,
+                  trailing: IconButton(
+                    tooltip: 'Hapus favorit',
+                    icon: Icon(
+                      Icons.favorite,
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+                    onPressed: () async {
+                      await context.read<FavoriteProvider>().toggleFavorite(
+                            pasar.id,
+                          );
+                      if (!context.mounted) return;
+                      ScaffoldMessenger.of(context)
+                        ..hideCurrentSnackBar()
+                        ..showSnackBar(
+                          SnackBar(
+                            content: Text('${pasar.nama} dihapus dari favorit'),
+                            action: SnackBarAction(
+                              label: 'Batal',
+                              onPressed: () => unawaited(
+                                context.read<FavoriteProvider>().toggleFavorite(
+                                      pasar.id,
+                                    ),
+                              ),
+                            ),
+                          ),
+                        );
+                    },
+                  ),
                   onTap: () => Navigator.push(
                     context,
                     MaterialPageRoute<void>(
