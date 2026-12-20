@@ -179,7 +179,15 @@ class _DetailScreenState extends State<DetailScreen> {
               SliverAppBar(
                 pinned: true,
                 expandedHeight: 280,
-                title: Text(widget.pasar.nama),
+                automaticallyImplyLeading: false,
+                leading: Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: IconButton.filledTonal(
+                    tooltip: 'Kembali',
+                    onPressed: () => Navigator.maybePop(context),
+                    icon: const Icon(Icons.arrow_back),
+                  ),
+                ),
                 flexibleSpace: FlexibleSpaceBar(
                   background: GestureDetector(
                     onTap: () => _showGalleryImage(widget.pasar.imageUrl),
@@ -488,9 +496,21 @@ class _CatatanFormDialogState extends State<_CatatanFormDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    final isMobile = screenWidth < 600;
+    final dialogWidth = isMobile ? screenWidth - 10 : 560.0;
+
     return AlertDialog(
       title: Text(
         widget.catatan == null ? 'Catatan Kunjungan' : 'Edit Catatan',
+      ),
+      insetPadding: EdgeInsets.symmetric(
+        horizontal: isMobile ? 5 : 40,
+        vertical: 24,
+      ),
+      constraints: BoxConstraints(
+        minWidth: dialogWidth,
+        maxWidth: dialogWidth,
       ),
       content: SingleChildScrollView(
         child: Form(

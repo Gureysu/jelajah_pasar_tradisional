@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import '../data/pasar_data.dart';
 import '../providers/auth_provider.dart';
 import '../providers/favorite_provider.dart';
+import '../widgets/app_bottom_navigation.dart';
 import 'detail_screen.dart';
 
 class FavoriteScreen extends StatelessWidget {
@@ -28,6 +29,7 @@ class FavoriteScreen extends StatelessWidget {
           ),
         ],
       ),
+      bottomNavigationBar: const AppBottomNavigation(selectedIndex: 2),
       body: !auth.isSignedIn
           ? Center(
               child: Padding(

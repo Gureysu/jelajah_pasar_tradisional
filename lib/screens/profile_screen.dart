@@ -9,6 +9,7 @@ import '../providers/auth_provider.dart';
 import '../providers/favorite_provider.dart';
 import '../providers/kunjungan_provider.dart';
 import '../providers/pasar_provider.dart';
+import '../widgets/app_bottom_navigation.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -126,6 +127,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     if (!auth.isSignedIn) {
       return Scaffold(
         appBar: AppBar(title: const Text('Profil')),
+        bottomNavigationBar: const AppBottomNavigation(selectedIndex: 3),
         body: Center(
           child: Padding(
             padding: const EdgeInsets.all(24),
@@ -162,6 +164,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Profil')),
+      bottomNavigationBar: const AppBottomNavigation(selectedIndex: 3),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 560),

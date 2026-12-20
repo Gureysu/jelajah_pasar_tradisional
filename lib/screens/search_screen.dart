@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../models/pasar.dart';
 import '../providers/pasar_provider.dart';
+import '../widgets/app_bottom_navigation.dart';
 import 'detail_screen.dart';
 
 class SearchScreen extends StatefulWidget {
@@ -44,6 +45,7 @@ class _SearchScreenState extends State<SearchScreen> {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Cari Pasar')),
+      bottomNavigationBar: const AppBottomNavigation(selectedIndex: 1),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 800),
