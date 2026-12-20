@@ -79,6 +79,16 @@ void main() {
     expect(results, isNotEmpty);
     expect(results.every((pasar) => pasar.wilayah == 'Jawa'), isTrue);
     expect(results.map((pasar) => pasar.nama), contains('Pasar Tanah Abang'));
+
+    final maluku = provider.filterPasar(wilayah: 'Maluku');
+    expect(maluku, isNotEmpty);
+    expect(maluku.every((pasar) => pasar.wilayah == 'Maluku'), isTrue);
+    expect(maluku.map((pasar) => pasar.nama), contains('Pasar Mardika'));
+
+    final papua = provider.filterPasar(wilayah: 'Papua');
+    expect(papua, isNotEmpty);
+    expect(papua.every((pasar) => pasar.wilayah == 'Papua'), isTrue);
+    expect(papua.map((pasar) => pasar.nama), contains('Pasar Pharaa Sentani'));
   });
 
   test('filter pasar membatasi hasil berdasarkan kategori', () {

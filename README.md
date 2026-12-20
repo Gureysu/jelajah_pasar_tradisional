@@ -5,7 +5,8 @@ pasar, melihat galeri foto, menyimpan pasar favorit, dan menulis catatan
 kunjungan. State dan data akun disimpan lokal menggunakan Provider dan
 `SharedPreferences`; kredensial akun dienkripsi dengan AES.
 
-Aplikasi menyediakan lima contoh pasar. Foto galeri dimuat melalui internet.
+Aplikasi menyediakan data pasar tradisional dari berbagai pulau di Indonesia,
+termasuk Maluku dan Papua. Foto galeri dimuat melalui internet.
 Akun demo:
 
 - Nama pengguna: `pengunjung`
