@@ -48,27 +48,69 @@ void main() {
     expect(auth.fullName, 'Pengguna Baru');
   });
 
-  test('semua pasar memiliki empat foto galeri', () {
-    expect(daftarPasar, isNotEmpty);
+  test('tersedia minimal 15 pasar nyata dengan data galeri lengkap', () {
+    expect(daftarPasar.length, greaterThanOrEqualTo(15));
+    expect(
+      daftarPasar.map((pasar) => pasar.id).toSet(),
+      hasLength(daftarPasar.length),
+    );
+    expect(
+      daftarPasar.map((pasar) => pasar.nama),
+      containsAll([
+        'Pasar Beringharjo',
+        'Pasar Tanah Abang',
+        'Pasar Klewer',
+        'Pasar Bawah',
+        'Pasar Beriman Tomohon',
+      ]),
+    );
+
     for (final pasar in daftarPasar) {
+      expect(pasar.nama, isNotEmpty);
+      expect(pasar.lokasi, isNotEmpty);
       expect(pasar.galleryUrls, hasLength(4), reason: pasar.nama);
     }
   });
 
-  test('filter pasar menggabungkan wilayah, kategori, dan pencarian', () {
+  test('filter pasar membatasi hasil berdasarkan wilayah', () {
     final provider = PasarProvider();
 
-    expect(provider.filterPasar(wilayah: 'Jawa'), hasLength(2));
+    final results = provider.filterPasar(wilayah: 'Jawa');
+    expect(results, isNotEmpty);
+    expect(results.every((pasar) => pasar.wilayah == 'Jawa'), isTrue);
+    expect(results.map((pasar) => pasar.nama), contains('Pasar Tanah Abang'));
+  });
+
+  test('filter pasar membatasi hasil berdasarkan kategori', () {
+    final provider = PasarProvider();
+
+    final results = provider.filterPasar(kategori: {'Hasil Laut'});
+    expect(results, isNotEmpty);
+    expect(results.every((pasar) => pasar.kategori == 'Hasil Laut'), isTrue);
+    expect(results.map((pasar) => pasar.nama), contains('Pasar Bersehati'));
+  });
+
+  test('pencarian pasar cocok dengan nama atau lokasi tanpa peka kapital', () {
+    final provider = PasarProvider();
+
     expect(
-      provider.filterPasar(kategori: {'Hasil Laut'}),
-      isEmpty,
+      provider.filterPasar(query: '  TANAH ABANG  ').single.nama,
+      'Pasar Tanah Abang',
+    );
+    provider.resetFilter();
+    expect(provider.filterPasar(query: 'pekanbaru').single.nama, 'Pasar Bawah');
+  });
+
+  test('filter wilayah, kategori, dan kata kunci dapat digabung', () {
+    final provider = PasarProvider();
+
+    final results = provider.filterPasar(
+      wilayah: 'Jawa',
+      kategori: {'Batik & Kerajinan'},
+      query: 'klewer',
     );
 
-    provider.resetFilter();
-    expect(
-      provider.filterPasar(query: 'badung').single.nama,
-      'Pasar Badung',
-    );
+    expect(results.map((pasar) => pasar.nama), ['Pasar Klewer']);
   });
 
   test('favorit dan catatan tersimpan terpisah untuk setiap akun', () async {

@@ -128,4 +128,268 @@ const List<Pasar> daftarPasar = [
         'Pasar rakyat di tepi laut yang mempertemukan hasil bumi dan hasil '
         'laut dari berbagai daerah sekitar Manado.',
   ),
+  Pasar(
+    id: 'pasar-tanah-abang',
+    nama: 'Pasar Tanah Abang',
+    lokasi: 'Jakarta Pusat, DKI Jakarta',
+    deskripsi:
+        'Pusat perdagangan tekstil dan busana yang telah lama menjadi '
+        'tujuan pedagang dan pembeli dari berbagai daerah.',
+    sejarah:
+        'Kawasan perdagangan Tanah Abang berkembang sejak abad ke-18 '
+        'dan kini dikenal sebagai salah satu pusat grosir tekstil terbesar.',
+    imageUrl: 'https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=900',
+    galleryUrls: [
+      'https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=900',
+      'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900',
+      'https://images.unsplash.com/photo-1533900298318-6b8da08a523e?w=900',
+      'https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=900',
+    ],
+    wilayah: 'Jawa',
+    kategori: 'Batik & Kerajinan',
+    jamOperasional: 'Umumnya siang hingga sore; jadwal berbeda tiap blok',
+    komoditas: ['Tekstil', 'Pakaian', 'Batik'],
+    aktivitas: 'Perdagangan grosir dan eceran tekstil serta pakaian.',
+    keunikan:
+        'Kawasan pasar grosir tekstil yang ramai dikunjungi pembeli '
+        'dari berbagai daerah.',
+  ),
+  Pasar(
+    id: 'pasar-johar',
+    nama: 'Pasar Johar',
+    lokasi: 'Semarang, Jawa Tengah',
+    deskripsi:
+        'Pasar bersejarah di pusat Semarang yang menyediakan bahan '
+        'pangan, kebutuhan harian, dan produk lokal.',
+    sejarah:
+        'Pasar Johar telah lama menjadi pusat perdagangan masyarakat '
+        'Semarang dan dikenal dengan bangunan pasarnya yang bersejarah.',
+    imageUrl: 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=900',
+    galleryUrls: [
+      'https://images.unsplash.com/photo-1542838132-92c53300491e?w=900',
+      'https://images.unsplash.com/photo-1560493676-04071c5f467b?w=900',
+      'https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?w=900',
+      'https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=900',
+    ],
+    wilayah: 'Jawa',
+    kategori: 'Pangan & Jajanan',
+    jamOperasional: 'Setiap hari, umumnya pagi hingga sore WIB',
+    komoditas: ['Bahan pangan', 'Kebutuhan harian', 'Jajanan'],
+    aktivitas: 'Jual beli bahan pangan dan kebutuhan harian di pusat kota.',
+    keunikan:
+        'Salah satu pasar bersejarah yang menjadi bagian dari kawasan '
+        'perdagangan Kota Semarang.',
+  ),
+  Pasar(
+    id: 'pasar-klewer',
+    nama: 'Pasar Klewer',
+    lokasi: 'Surakarta, Jawa Tengah',
+    deskripsi:
+        'Pasar tekstil dan batik yang menjadi salah satu tujuan '
+        'belanja terkenal di Kota Surakarta.',
+    sejarah:
+        'Pasar Klewer berkembang sebagai pusat perdagangan batik dan '
+        'tekstil di Surakarta sejak masa setelah kemerdekaan.',
+    imageUrl: 'https://images.unsplash.com/photo-1543168256-418811576931?w=900',
+    galleryUrls: [
+      'https://images.unsplash.com/photo-1543168256-418811576931?w=900',
+      'https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=900',
+      'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900',
+      'https://images.unsplash.com/photo-1533900298318-6b8da08a523e?w=900',
+    ],
+    wilayah: 'Jawa',
+    kategori: 'Batik & Kerajinan',
+    jamOperasional: 'Setiap hari, umumnya pagi hingga sore WIB',
+    komoditas: ['Batik', 'Kain', 'Pakaian'],
+    aktivitas: 'Perdagangan batik dan tekstil secara grosir maupun eceran.',
+    keunikan: 'Dikenal luas sebagai tujuan belanja batik di Kota Surakarta.',
+  ),
+  Pasar(
+    id: 'pasar-cihapit',
+    nama: 'Pasar Cihapit',
+    lokasi: 'Bandung, Jawa Barat',
+    deskripsi:
+        'Pasar lingkungan di Bandung yang menawarkan bahan pangan '
+        'segar, makanan, dan berbagai kebutuhan sehari-hari.',
+    sejarah:
+        'Pasar Cihapit telah melayani warga Bandung selama puluhan tahun '
+        'dan berkembang bersama lingkungan sekitarnya.',
+    imageUrl: 'https://images.unsplash.com/photo-1560493676-04071c5f467b?w=900',
+    galleryUrls: [
+      'https://images.unsplash.com/photo-1560493676-04071c5f467b?w=900',
+      'https://images.unsplash.com/photo-1542838132-92c53300491e?w=900',
+      'https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?w=900',
+      'https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=900',
+    ],
+    wilayah: 'Jawa',
+    kategori: 'Pangan & Jajanan',
+    jamOperasional: 'Setiap hari, terutama pagi hingga siang WIB',
+    komoditas: ['Sayuran', 'Buah-buahan', 'Makanan'],
+    aktivitas: 'Belanja bahan pangan segar dan makanan di pasar lingkungan.',
+    keunikan:
+        'Pasar tradisional di kawasan Cihapit yang dikenal warga dan '
+        'pengunjung kuliner Bandung.',
+  ),
+  Pasar(
+    id: 'pasar-bawah',
+    nama: 'Pasar Bawah',
+    lokasi: 'Pekanbaru, Riau',
+    deskripsi:
+        'Pasar di tepi Sungai Siak yang menjual bahan pangan, produk '
+        'lokal, dan barang khas Melayu.',
+    sejarah:
+        'Pasar Bawah tumbuh sebagai kawasan perdagangan lama Pekanbaru '
+        'yang berdekatan dengan Sungai Siak.',
+    imageUrl:
+        'https://images.unsplash.com/photo-1533900298318-6b8da08a523e?w=900',
+    galleryUrls: [
+      'https://images.unsplash.com/photo-1533900298318-6b8da08a523e?w=900',
+      'https://images.unsplash.com/photo-1542838132-92c53300491e?w=900',
+      'https://images.unsplash.com/photo-1550989460-0adf9ea622e2?w=900',
+      'https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=900',
+    ],
+    wilayah: 'Sumatra',
+    kategori: 'Hasil Bumi',
+    jamOperasional: 'Setiap hari, umumnya pagi hingga sore WIB',
+    komoditas: ['Bahan pangan', 'Produk lokal', 'Barang khas Melayu'],
+    aktivitas:
+        'Perdagangan kebutuhan harian dan produk lokal di kawasan '
+        'tepi Sungai Siak.',
+    keunikan: 'Berada di kawasan perdagangan lama Pekanbaru dekat Sungai Siak.',
+  ),
+  Pasar(
+    id: 'pasar-16-ilir',
+    nama: 'Pasar 16 Ilir',
+    lokasi: 'Palembang, Sumatera Selatan',
+    deskripsi:
+        'Pasar pusat kota yang menjual kebutuhan harian, hasil bumi, '
+        'dan produk perdagangan lainnya.',
+    sejarah:
+        'Kawasan 16 Ilir telah lama menjadi pusat kegiatan perdagangan '
+        'Palembang di tepi Sungai Musi.',
+    imageUrl:
+        'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=900',
+    galleryUrls: [
+      'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=900',
+      'https://images.unsplash.com/photo-1542838132-92c53300491e?w=900',
+      'https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?w=900',
+      'https://images.unsplash.com/photo-1550989460-0adf9ea622e2?w=900',
+    ],
+    wilayah: 'Sumatra',
+    kategori: 'Hasil Bumi',
+    jamOperasional: 'Setiap hari, umumnya pagi hingga sore WIB',
+    komoditas: ['Hasil bumi', 'Bahan pangan', 'Kebutuhan harian'],
+    aktivitas:
+        'Jual beli kebutuhan masyarakat di kawasan perdagangan '
+        'pusat Kota Palembang.',
+    keunikan:
+        'Terletak di kawasan perdagangan lama yang dekat dengan Sungai '
+        'Musi dan Jembatan Ampera.',
+  ),
+  Pasar(
+    id: 'pasar-ateh',
+    nama: 'Pasar Ateh',
+    lokasi: 'Bukittinggi, Sumatera Barat',
+    deskripsi:
+        'Pasar di pusat Bukittinggi yang menawarkan kebutuhan harian, '
+        'kuliner, dan produk khas Minangkabau.',
+    sejarah:
+        'Pasar Ateh telah menjadi bagian dari pusat perdagangan dan '
+        'aktivitas masyarakat Bukittinggi.',
+    imageUrl:
+        'https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?w=900',
+    galleryUrls: [
+      'https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?w=900',
+      'https://images.unsplash.com/photo-1542838132-92c53300491e?w=900',
+      'https://images.unsplash.com/photo-1550989460-0adf9ea622e2?w=900',
+      'https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=900',
+    ],
+    wilayah: 'Sumatra',
+    kategori: 'Pangan & Jajanan',
+    jamOperasional: 'Setiap hari, umumnya pagi hingga sore WIB',
+    komoditas: ['Kuliner Minang', 'Bahan pangan', 'Produk lokal'],
+    aktivitas: 'Belanja kebutuhan harian dan kuliner di pusat Bukittinggi.',
+    keunikan: 'Berada di kawasan pusat kota yang ramai dikunjungi wisatawan.',
+  ),
+  Pasar(
+    id: 'pasar-siring',
+    nama: 'Pasar Terapung Siring Piere Tendean',
+    lokasi: 'Banjarmasin, Kalimantan Selatan',
+    deskripsi:
+        'Pasar terapung di kawasan Siring Piere Tendean yang '
+        'menghadirkan pedagang dengan perahu tradisional.',
+    sejarah:
+        'Pasar terapung ini menampilkan tradisi perdagangan sungai '
+        'masyarakat Banjar di kawasan perkotaan Banjarmasin.',
+    imageUrl:
+        'https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=900',
+    galleryUrls: [
+      'https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=900',
+      'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=900',
+      'https://images.unsplash.com/photo-1473116763249-2faaef81ccda?w=900',
+      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900',
+    ],
+    wilayah: 'Kalimantan',
+    kategori: 'Hasil Bumi',
+    jamOperasional: 'Pagi hari, terutama akhir pekan WITA',
+    komoditas: ['Buah-buahan', 'Hasil kebun', 'Makanan lokal'],
+    aktivitas: 'Jual beli hasil kebun dan makanan lokal menggunakan perahu.',
+    keunikan:
+        'Kegiatan pasar berlangsung di sungai di kawasan Siring '
+        'Piere Tendean.',
+  ),
+  Pasar(
+    id: 'pasar-tomohon',
+    nama: 'Pasar Beriman Tomohon',
+    lokasi: 'Tomohon, Sulawesi Utara',
+    deskripsi:
+        'Pasar rakyat di Tomohon yang memperdagangkan hasil bumi, '
+        'sayuran, dan komoditas lokal.',
+    sejarah:
+        'Pasar Beriman menjadi salah satu pusat perdagangan dan '
+        'penyediaan bahan pangan bagi masyarakat Tomohon.',
+    imageUrl: 'https://images.unsplash.com/photo-1560493676-04071c5f467b?w=900',
+    galleryUrls: [
+      'https://images.unsplash.com/photo-1560493676-04071c5f467b?w=900',
+      'https://images.unsplash.com/photo-1542838132-92c53300491e?w=900',
+      'https://images.unsplash.com/photo-1550989460-0adf9ea622e2?w=900',
+      'https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?w=900',
+    ],
+    wilayah: 'Sulawesi',
+    kategori: 'Hasil Bumi',
+    jamOperasional: 'Setiap hari, umumnya pagi hingga sore WITA',
+    komoditas: ['Sayuran', 'Hasil bumi', 'Bahan pangan'],
+    aktivitas: 'Perdagangan hasil pertanian dan kebutuhan pangan masyarakat.',
+    keunikan:
+        'Berada di kota dataran tinggi Tomohon yang dikenal dengan '
+        'hasil pertaniannya.',
+  ),
+  Pasar(
+    id: 'pasar-kumbasari',
+    nama: 'Pasar Kumbasari',
+    lokasi: 'Denpasar, Bali',
+    deskripsi:
+        'Pasar di pusat Denpasar yang menjual kebutuhan harian, '
+        'pakaian, dan kerajinan khas Bali.',
+    sejarah:
+        'Pasar Kumbasari berkembang sebagai pusat perdagangan '
+        'masyarakat Denpasar di kawasan tepi Tukad Badung.',
+    imageUrl: 'https://images.unsplash.com/photo-1543168256-418811576931?w=900',
+    galleryUrls: [
+      'https://images.unsplash.com/photo-1543168256-418811576931?w=900',
+      'https://images.unsplash.com/photo-1533900298318-6b8da08a523e?w=900',
+      'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900',
+      'https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=900',
+    ],
+    wilayah: 'Bali & Nusa Tenggara',
+    kategori: 'Batik & Kerajinan',
+    jamOperasional: 'Setiap hari, umumnya pagi hingga sore WITA',
+    komoditas: ['Kerajinan Bali', 'Pakaian', 'Kebutuhan harian'],
+    aktivitas:
+        'Perdagangan kebutuhan harian dan kerajinan untuk warga serta '
+        'pengunjung.',
+    keunikan:
+        'Pasar bertingkat di pusat Denpasar yang dikenal dengan '
+        'perdagangan kerajinan dan produk lokal.',
+  ),
 ];
