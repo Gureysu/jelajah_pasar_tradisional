@@ -171,7 +171,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           maxCrossAxisExtent: 340,
                           mainAxisSpacing: 12,
                           crossAxisSpacing: 12,
-                          childAspectRatio: 0.82,
+                          childAspectRatio: 0.78,
                         ),
                         itemCount: filteredPasar.length,
                         itemBuilder: (context, index) {
